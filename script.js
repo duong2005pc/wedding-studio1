@@ -35,7 +35,54 @@ function renderTemplates(){
     card.addEventListener("click",function(){ chooseTemplate(card.dataset.template); });
   });
 }
-function chooseTemplate(id){
+
+let sectionObserver = null;
+function setupSectionAnimations(){
+  const sections = document.querySelectorAll("#inviteSite .invite-section");
+  if(sectionObserver) sectionObserver.disconnect();
+  if(!("IntersectionObserver" in window)){
+    sections.forEach(function(section){section.classList.add("is-visible");});
+    return;
+  }
+  sectionObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        sectionObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12,rootMargin:"0px 0px -30px 0px"});
+  sections.forEach(function(section){
+    section.classList.remove("is-visible");
+    section.classList.add("reveal-ready");
+    sectionObserver.observe(section);
+  });
+}
+function addFloatingDecor(){
+  const cover = $("cover");
+  if(!cover || cover.querySelector(".floating-decor")) return;
+  const layer = document.createElement("div");
+  layer.className = "floating-decor";
+  layer.setAttribute("aria-hidden","true");
+  const symbols = activeTemplate === "blush" ? ["✿","❀","♡","✧"] :
+    activeTemplate === "garden" ? ["❧","✦","❀","☘"] :
+    activeTemplate === "golden" ? ["✧","✦","⋆","✧"] :
+    activeTemplate === "cinema" ? ["✦","⋆","✧","·"] :
+    activeTemplate === "royal" ? ["✧","♛","✦","❦"] : ["✧","♡","·","—"];
+  for(let i=0;i<16;i++){
+    const item = document.createElement("span");
+    item.className = "floating-piece";
+    item.textContent = symbols[i % symbols.length];
+    item.style.left = (5 + Math.random()*90) + "%";
+    item.style.setProperty("--drift", (Math.random()*90-45) + "px");
+    item.style.setProperty("--duration", (7+Math.random()*9) + "s");
+    item.style.animationDelay = (-Math.random()*12) + "s";
+    item.style.fontSize = (12+Math.random()*17) + "px";
+    layer.appendChild(item);
+  }
+  cover.appendChild(layer);
+}
+\nfunction chooseTemplate(id){
   const chosen = templates.find(function(item){ return item.id === id; });
   if(!chosen) return;
   activeTemplate = id;
@@ -179,7 +226,7 @@ $("openInvite").addEventListener("click",function(){
   $("cover").scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("scrollToStory").addEventListener("click",function(){
-  $("welcomeNote").scrollIntoView({behavior:"smooth"});
+  $("cover").classList.add("invite-opening");\n  setTimeout(function(){ $("welcomeNote").scrollIntoView({behavior:"smooth"}); },420);
 });
 $("backTop").addEventListener("click",function(){
   $("cover").scrollIntoView({behavior:"smooth"});
