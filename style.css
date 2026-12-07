@@ -360,3 +360,14 @@
 @keyframes formRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @media(max-width:600px){.envelope{width:min(78vw,300px);height:195px}.envelope-letter{height:168px}.envelope-screen{min-height:100%;padding:45px 20px}.envelope-screen:before{inset:14px}.envelope-screen:after{inset:21px}}
 @media(prefers-reduced-motion:reduce){.envelope-screen,.envelope-flap,.envelope-letter,.envelope-seal{transition:none!important}.envelope-screen.is-opening .envelope,.envelope-screen.is-opening .envelope-flap,.envelope-screen.is-opening .envelope-letter{animation:none!important}.invite-section.is-visible h2,.invite-section.is-visible .section-kicker,.story-section.is-visible .story-art,.event-section.is-visible .event-date,.rsvp-section.is-visible form{animation:none!important}}
+
+/* Ambient petals, butterflies and fireflies */
+.ambient-effects{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none;contain:strict}
+.ambient-piece{position:absolute;top:-12vh;font-size:var(--size);opacity:.68;will-change:transform;animation:ambientDrift var(--fall-time) linear infinite;filter:drop-shadow(0 2px 4px rgba(80,50,50,.12))}
+.ambient-petal{color:var(--accent,#bd9b65);text-shadow:0 0 8px rgba(255,220,220,.35)}
+.ambient-butterfly{font-size:calc(var(--size) + 5px);opacity:.78;animation-name:butterflyFlight;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.ambient-sparkle{color:#d6b66e;text-shadow:0 0 10px rgba(255,220,150,.9);animation-name:sparkleFloat;animation-duration:calc(var(--fall-time) * .72)}
+@keyframes ambientDrift{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:.72}50%{transform:translate3d(var(--sway),55vh,0) rotate(220deg)}90%{opacity:.6}100%{transform:translate3d(calc(var(--sway) * -.5),112vh,0) rotate(480deg);opacity:0}}
+@keyframes butterflyFlight{0%,100%{transform:translate3d(0,-5vh,0) rotate(-12deg) scale(.88)}25%{transform:translate3d(var(--sway),24vh,0) rotate(16deg) scale(1.08)}50%{transform:translate3d(calc(var(--sway) * -.5),52vh,0) rotate(-8deg) scale(.94)}75%{transform:translate3d(var(--sway),80vh,0) rotate(12deg) scale(1.05)}}
+@keyframes sparkleFloat{0%,100%{transform:translateY(-5vh) scale(.65);opacity:0}35%{opacity:.9;transform:translateY(35vh) scale(1.1)}70%{opacity:.5;transform:translateY(75vh) scale(.75)}}
+@media(prefers-reduced-motion:reduce){.ambient-effects{display:none}}
