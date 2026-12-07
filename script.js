@@ -225,9 +225,24 @@ $("backToCollection").addEventListener("click",function(){
 $("openInvite").addEventListener("click",function(){
   $("cover").scrollIntoView({behavior:"smooth",block:"start"});
 });
-$("scrollToStory").addEventListener("click",function(){
-  $("cover").classList.add("invite-opening");\n  setTimeout(function(){ $("welcomeNote").scrollIntoView({behavior:"smooth"}); },420);
-});
+function openWeddingEnvelope(){
+  const screen = $("envelopeScreen");
+  if(screen && !screen.classList.contains("is-opening")){
+    screen.classList.add("is-opening");
+    $("envelopeOpen").disabled = true;
+    setTimeout(function(){
+      screen.classList.add("is-hidden");
+      $("cover").classList.add("invite-opening");
+      $("cover").scrollIntoView({behavior:"smooth",block:"start"});
+      setupSectionAnimations();
+      setTimeout(function(){ $("welcomeNote").scrollIntoView({behavior:"smooth",block:"start"}); },900);
+    },1050);
+  } else {
+    $("welcomeNote").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+$("envelopeOpen").addEventListener("click",openWeddingEnvelope);
+$("scrollToStory").addEventListener("click",openWeddingEnvelope);
 $("backTop").addEventListener("click",function(){
   $("cover").scrollIntoView({behavior:"smooth"});
 });
