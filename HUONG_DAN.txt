@@ -1,0 +1,20 @@
+WEDDING STUDIO – BỘ THIỆP CƯỚI 6 MẪU
+
+1. Tải và giải nén wedding-studio-new.zip.
+2. Đẩy toàn bộ các file trong thư mục lên repository GitHub mới (đặt index.html ở thư mục gốc).
+3. GitHub → Settings → Pages → Deploy from a branch → chọn main và /(root) → Save.
+4. Để bật nhạc, tải file MP3 hợp pháp của bài “Ngày Đầu Tiên” và đổi tên thành:
+   ngay-dau-tien.mp3
+   Sau đó tải file đó lên cùng thư mục với index.html.
+
+CÁC FILE:
+- index.html: cấu trúc website.
+- style.css: giao diện, 6 theme và hiệu ứng.
+- script.js: chọn mẫu, cập nhật nội dung, tải ảnh, đếm ngược, chia sẻ link, RSVP demo.
+
+LƯU Ý BẢN DEMO:
+- Ảnh khách tải lên chỉ được xem trước trong phiên trình duyệt, không được upload lên máy chủ.
+- Link chia sẻ lưu thông tin chữ trong URL; ảnh không nằm trong link.
+- RSVP chỉ hiện thông báo trên trình duyệt, chưa gửi dữ liệu về nơi lưu trữ.
+- Chưa có hệ thống tạo link riêng bền vững cho từng khách. Muốn dùng thương mại cần thêm backend/database và lưu ảnh.
+- Trình duyệt không tự phát nhạc; khách cần bấm nút “Bật nhạc”.

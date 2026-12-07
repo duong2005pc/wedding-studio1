@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f1ed">
+  <title>Wedding Studio – Thiệp cưới trực tuyến</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="Wedding Studio"><span>♡</span> Wedding <i>Studio</i></a>
+    <nav><a href="#collection">Bộ sưu tập</a><a href="#how">Cách sử dụng</a></nav>
+    <button class="header-music" id="musicToggle" type="button">♫ <span id="musicLabel">Bật nhạc</span></button>
+  </header>
+
+  <main>
+    <section class="welcome" id="top">
+      <div class="welcome-copy">
+        <p class="eyebrow">A LITTLE WEBSITE FOR YOUR BIG DAY</p>
+        <h1>Ngày mình chung đôi,<br><em>xin được kể bằng yêu thương.</em></h1>
+        <p class="lead">Chọn một thiết kế, viết câu chuyện của hai bạn và gửi lời mời đến những người thân yêu.</p>
+        <a class="button button-primary" href="#collection">Chọn mẫu thiệp <span>↗</span></a>
+        <div class="welcome-foot"><span>✦ 06 thiết kế riêng</span><span>✦ Dễ dàng cá nhân hóa</span><span>✦ Xem trước trực tiếp</span></div>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+        <div class="paper-card"><small>THE WEDDING OF</small><strong>Our<br>Wedding</strong><i></i><b>YOUR NAMES</b><small>20 · 12 · 2026</small></div>
+        <span class="art-flower flower-a">✿</span><span class="art-flower flower-b">✧</span><span class="art-flower flower-c">♡</span>
+      </div>
+    </section>
+
+    <section class="collection section" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Sáu phong cách,<br><em>một ngày đáng nhớ.</em></h2></div>
+        <p>Mỗi mẫu thiệp là một thế giới nhỏ với màu sắc, bố cục và chuyển động riêng. Hãy chọn phong cách khiến hai bạn rung động.</p>
+      </div>
+      <div class="template-grid" id="templateGrid"></div>
+    </section>
+
+    <section class="how section" id="how">
+      <p class="eyebrow">SIMPLE & LOVELY</p><h2>Tạo thiệp chỉ với <em>ba bước</em></h2>
+      <div class="steps">
+        <article><span>01</span><h3>Chọn thiết kế</h3><p>Khám phá sáu phong cách và chọn mẫu phù hợp với ngày vui.</p></article>
+        <article><span>02</span><h3>Thêm câu chuyện</h3><p>Điền thông tin, tải ảnh kỷ niệm và xem thiệp thay đổi ngay lập tức.</p></article>
+        <article><span>03</span><h3>Gửi lời mời</h3><p>Sao chép đường dẫn xem trước để chia sẻ bản demo với người thân.</p></article>
+      </div>
+    </section>
+
+    <section class="builder section" id="builder" hidden>
+      <div class="builder-heading">
+        <div><p class="eyebrow">MAKE IT YOURS</p><h2>Thiết kế ngày <em>hạnh phúc</em></h2></div>
+        <button class="text-button" id="backToCollection">← Chọn mẫu khác</button>
+      </div>
+      <div class="builder-layout">
+        <aside class="editor">
+          <div class="editor-title"><span>01</span><div><h3>Thông tin thiệp</h3><p>Điền thông tin của hai bạn</p></div></div>
+          <label>Tên chú rể<input id="groom" maxlength="45" value="Minh Anh" placeholder="Tên chú rể"></label>
+          <label>Tên cô dâu<input id="bride" maxlength="45" value="Thảo Vy" placeholder="Tên cô dâu"></label>
+          <div class="field-row">
+            <label>Ngày cưới<input id="date" type="date" value="2026-12-20"></label>
+            <label>Giờ<input id="time" type="time" value="10:30"></label>
+          </div>
+          <label>Địa điểm<input id="venue" maxlength="120" value="The Garden Wedding, Hà Nội" placeholder="Tên địa điểm"></label>
+          <label>Lời mời<textarea id="message" rows="3" maxlength="300">Trân trọng kính mời bạn đến chung vui và chứng kiến khoảnh khắc hạnh phúc của chúng mình.</textarea></label>
+          <div class="editor-title editor-subtitle"><span>02</span><div><h3>Album kỷ niệm</h3><p>Ảnh do hai bạn tự tải lên</p></div></div>
+          <label class="upload-control"><span class="upload-symbol">＋</span><b>Thêm ảnh của hai bạn</b><small>Chọn ảnh từ thiết bị · Tối đa 6 ảnh</small><input id="photos" type="file" accept="image/*" multiple></label>
+          <div class="editor-buttons"><button class="button button-light" id="reset">Đặt lại</button><button class="button button-primary" id="share">Sao chép link ↗</button></div>
+          <p class="editor-note">Đây là bản demo chạy trên trình duyệt. Ảnh chỉ hiển thị trên thiết bị hiện tại và không được tải lên máy chủ.</p>
+        </aside>
+
+        <div class="preview-area">
+          <div class="preview-toolbar"><span><i></i> BẢN XEM TRƯỚC</span><button id="openInvite" class="button button-primary">Mở thiệp ↗</button></div>
+          <div id="inviteSite" class="invite-site theme-golden">
+            <section class="invite-cover invite-section" id="cover">
+              <div class="cover-ornament">✧</div>
+              <p class="cover-overline">YOU ARE INVITED TO CELEBRATE</p>
+              <div class="cover-photo photo-placeholder" id="coverPhoto"><span>＋</span><small>Ảnh của hai bạn</small></div>
+              <p class="cover-script">The Wedding Of</p>
+              <h2><span data-bind="groom">Minh Anh</span><b>&</b><span data-bind="bride">Thảo Vy</span></h2>
+              <p class="cover-date" data-bind="dateText">20 · 12 · 2026</p>
+              <button class="open-envelope" id="scrollToStory">MỞ THIỆP <span>↓</span></button>
+              <div class="cover-bottom">A DAY TO REMEMBER · A LOVE TO CELEBRATE</div>
+            </section>
+
+            <section class="invite-section welcome-note" id="welcomeNote">
+              <p class="section-kicker">WITH LOVE & GRATITUDE</p>
+              <h2>Trân trọng kính mời</h2>
+              <p class="note-names"><span data-bind="groom">Minh Anh</span> <i>&</i> <span data-bind="bride">Thảo Vy</span></p>
+              <div class="ornament-line">✦ ❧ ✦</div>
+              <p class="note-message" data-bind="message">Trân trọng kính mời bạn đến chung vui và chứng kiến khoảnh khắc hạnh phúc của chúng mình.</p>
+            </section>
+
+            <section class="invite-section story-section" id="story">
+              <div class="story-copy"><p class="section-kicker">OUR LITTLE STORY</p><h2>Một hành trình<br><em>có nhau.</em></h2><p>Từ những điều bình dị nhất, chúng mình đã tìm thấy một người muốn cùng đi qua mọi mùa trong cuộc sống. Và giờ đây, chúng mình mong được chia sẻ khoảnh khắc đặc biệt này cùng bạn.</p></div>
+              <div class="story-art"><div class="story-frame"><span>♡</span><small>OUR FOREVER<br>STARTS HERE</small></div><div class="story-spark">✧</div></div>
+            </section>
+
+            <section class="invite-section gallery-section" id="gallery">
+              <p class="section-kicker">MOMENTS WE CHERISH</p><h2>Những khoảnh khắc <em>thương yêu</em></h2>
+              <p class="gallery-hint">Album ảnh của hai bạn</p>
+              <div class="gallery-grid" id="galleryGrid">
+                <div class="gallery-placeholder"><span>＋</span><small>Ảnh kỷ niệm 01</small></div>
+                <div class="gallery-placeholder"><span>＋</span><small>Ảnh kỷ niệm 02</small></div>
+                <div class="gallery-placeholder"><span>＋</span><small>Ảnh kỷ niệm 03</small></div>
+              </div>
+            </section>
+
+            <section class="invite-section event-section" id="event">
+              <p class="section-kicker">SAVE THE DATE</p><h2>Ngày vui <em>của chúng mình</em></h2>
+              <div class="event-date" data-bind="dateText">20 · 12 · 2026</div>
+              <div class="event-details"><div><small>THỜI GIAN</small><b data-bind="time">10:30</b></div><div><small>ĐỊA ĐIỂM</small><b data-bind="venue">The Garden Wedding, Hà Nội</b></div></div>
+              <div class="countdown" id="countdown">Đang tính ngày hạnh phúc...</div>
+              <a class="map-link" id="mapLink" href="https://www.google.com/maps" target="_blank" rel="noopener">Xem bản đồ ↗</a>
+            </section>
+
+            <section class="invite-section rsvp-section" id="rsvp">
+              <p class="section-kicker">KINDLY REPLY</p><h2>Sự hiện diện của bạn<br><em>là niềm vui của chúng mình.</em></h2>
+              <p>Hãy gửi lời xác nhận tham dự để chúng mình được đón tiếp bạn chu đáo hơn nhé.</p>
+              <form id="rsvpForm"><input id="guestName" required placeholder="Tên của bạn"><select id="attendance"><option value="yes">Mình sẽ tham dự</option><option value="no">Rất tiếc, mình không thể tham dự</option></select><button class="button button-primary" type="submit">Gửi xác nhận ♡</button></form>
+              <p class="rsvp-note">Bản demo: xác nhận sẽ hiển thị trên trình duyệt, chưa gửi về máy chủ.</p>
+            </section>
+            <footer class="invite-footer"><div>WITH LOVE,</div><strong><span data-bind="groom">Minh Anh</span> & <span data-bind="bride">Thảo Vy</span></strong><p>THANK YOU FOR BEING PART OF OUR STORY ♡</p><button id="backTop">↑ VỀ ĐẦU TRANG</button></footer>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="logo" href="#top"><span>♡</span> Wedding <i>Studio</i></a><p>Your story, beautifully told.</p></footer>
+  <audio id="weddingAudio" loop preload="none"><source src="ngay-dau-tien.mp3" type="audio/mpeg"></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
