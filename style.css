@@ -297,3 +297,66 @@
  .invite-cover.invite-opening:after{animation:none}
  .invite-cover.invite-opening .cover-photo,.invite-cover.invite-opening .cover-script,.invite-cover.invite-opening h2,.invite-cover.invite-opening .cover-date{animation:none}
 }
+
+
+/* INTERACTIVE ENVELOPE AND FULL-PAGE MOTION */
+.invite-site{position:relative;overflow:hidden}
+.envelope-screen{position:absolute;inset:0 0 auto;min-height:100%;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:58px 24px 70px;text-align:center;background:radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.88),transparent 48%),var(--paper,#f7f0e8);transition:opacity .8s ease,visibility .8s ease,transform .8s ease}
+.envelope-screen:before,.envelope-screen:after{content:"";position:absolute;inset:22px;border:1px solid var(--accent,#bd9b65);opacity:.42;pointer-events:none}
+.envelope-screen:after{inset:30px;border-style:dashed;opacity:.18}
+.envelope-screen.is-opening{pointer-events:none}
+.envelope-screen.is-hidden{opacity:0;visibility:hidden;transform:scale(1.035);pointer-events:none}
+.envelope-overline{font-size:9px;letter-spacing:.3em;color:var(--ink);position:relative;z-index:2}
+.envelope-caption{font:14px var(--serif);color:var(--ink);position:relative;z-index:2}
+.envelope-hint{font-size:9px;letter-spacing:.08em;color:var(--muted,#8e7c76);position:relative;z-index:2}
+.envelope{position:relative;width:min(78vw,330px);height:220px;perspective:1000px;filter:drop-shadow(0 22px 25px rgba(50,30,25,.16));z-index:2}
+.envelope-back{position:absolute;inset:0;background:linear-gradient(135deg,#f8eee1,#dfc9ae);border:1px solid rgba(125,91,62,.25);border-radius:5px}
+.envelope-pocket{position:absolute;inset:0;background:linear-gradient(145deg,#ead8c1,#f6e9d8);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);border-radius:5px}
+.envelope-flap{position:absolute;inset:0;background:linear-gradient(145deg,#f7ead9,#d9bea0);clip-path:polygon(0 0,100% 0,50% 66%);transform-origin:50% 0;transition:transform .95s cubic-bezier(.2,.75,.2,1);backface-visibility:hidden;z-index:4}
+.envelope-letter{position:absolute;left:9%;right:9%;top:12px;height:190px;background:#fffdf8;color:#51413c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 3px 12px rgba(0,0,0,.08);transition:transform 1s .18s cubic-bezier(.2,.75,.2,1);z-index:2}
+.envelope-letter span{font-size:8px;letter-spacing:.22em}.envelope-letter b{font:25px var(--serif);font-weight:400}.envelope-letter i{font:italic 18px var(--serif);color:var(--accent)}
+.envelope-seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent,#b28c5d);color:white;font-size:23px;box-shadow:0 3px 12px rgba(0,0,0,.2);z-index:5;transition:opacity .3s,transform .5s}
+.envelope-glow{position:absolute;width:360px;height:260px;border-radius:50%;background:var(--accent,#bd9b65);filter:blur(90px);opacity:.12}
+.envelope-open-button{position:relative;z-index:3;letter-spacing:.16em;font-size:10px;padding:15px 25px}
+.envelope-screen.is-opening .envelope-flap{transform:rotateX(180deg)}
+.envelope-screen.is-opening .envelope-seal{opacity:0;transform:translate(-50%,-50%) scale(1.7)}
+.envelope-screen.is-opening .envelope-letter{transform:translateY(-125px) scale(1.04)}
+.envelope-screen.is-opening .envelope{animation:envelopeLift 1s both}
+.envelope-screen.is-opening .envelope-open-button{opacity:0;transform:translateY(12px)}
+@keyframes envelopeLift{50%{transform:translateY(-12px)}100%{transform:translateY(-5px)}}
+.theme-golden .envelope-screen{background:radial-gradient(ellipse at 50% 35%,rgba(201,166,109,.18),transparent 55%),#21191a}
+.theme-golden .envelope-overline,.theme-golden .envelope-caption{color:#f2dfb9}
+.theme-blush .envelope-screen{background:radial-gradient(ellipse at 50% 35%,#fff,#f4dfe4)}
+.theme-blush .envelope-back,.theme-blush .envelope-flap{background:linear-gradient(145deg,#fff5f5,#e9c6d0)}
+.theme-garden .envelope-screen{background:radial-gradient(ellipse at 50% 35%,#fbfff6,#dce8d9)}
+.theme-garden .envelope-back,.theme-garden .envelope-flap{background:linear-gradient(145deg,#f3f2df,#c8d6bd)}
+.theme-korean .envelope-screen{background:#f5f0e7}
+.theme-korean .envelope-back,.theme-korean .envelope-flap{background:linear-gradient(145deg,#f9f4e9,#dfd2bd)}
+.theme-cinema .envelope-screen{background:radial-gradient(ellipse at 50% 35%,#6a3540,#211016)}
+.theme-cinema .envelope-overline,.theme-cinema .envelope-caption{color:#f5dfc7}
+.theme-cinema .envelope-back,.theme-cinema .envelope-flap{background:linear-gradient(145deg,#7d3d49,#3a1d27)}
+.theme-royal .envelope-screen{background:radial-gradient(ellipse at 50% 35%,#fffaf0,#ead9bd)}
+.theme-royal .envelope-back,.theme-royal .envelope-flap{background:linear-gradient(145deg,#fff4db,#d8bd8e)}
+/* Additional motion for every inner section */
+.invite-section.is-visible .section-kicker{animation:detailFade .8s .12s both}
+.invite-section.is-visible h2{animation:detailFade .9s .18s both}
+.welcome-note.is-visible .note-names{animation:nameReveal 1.1s .3s both}
+.welcome-note .ornament-line{display:inline-block;animation:ornamentFloat 4s ease-in-out infinite}
+.story-section.is-visible .story-art{animation:storyCardIn 1s .25s both}
+.gallery-section.is-visible .gallery-hint{animation:detailFade .8s .25s both}
+.gallery-placeholder{overflow:hidden}
+.gallery-placeholder img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.gallery-placeholder:hover img{transform:scale(1.08);filter:saturate(1.08)}
+.event-section.is-visible .event-date{animation:dateStamp .85s .2s both}
+.event-section.is-visible .map-link{animation:detailFade .8s .5s both}
+.rsvp-section.is-visible form{animation:formRise .9s .25s both}
+.rsvp-section input,.rsvp-section select{transition:border-color .3s,box-shadow .3s,transform .3s}
+.rsvp-section input:focus,.rsvp-section select:focus{box-shadow:0 8px 22px rgba(80,45,50,.1);transform:translateY(-2px)}
+.invite-footer.is-visible strong{animation:nameReveal 1s .2s both}
+@keyframes detailFade{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes nameReveal{from{opacity:0;letter-spacing:.25em;transform:scale(.96)}to{opacity:1;letter-spacing:normal;transform:scale(1)}}
+@keyframes storyCardIn{from{opacity:0;transform:translateY(24px) rotate(3deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes dateStamp{from{opacity:0;transform:scale(.82) rotate(-3deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes formRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.envelope{width:min(78vw,300px);height:195px}.envelope-letter{height:168px}.envelope-screen{min-height:100%;padding:45px 20px}.envelope-screen:before{inset:14px}.envelope-screen:after{inset:21px}}
+@media(prefers-reduced-motion:reduce){.envelope-screen,.envelope-flap,.envelope-letter,.envelope-seal{transition:none!important}.envelope-screen.is-opening .envelope,.envelope-screen.is-opening .envelope-flap,.envelope-screen.is-opening .envelope-letter{animation:none!important}.invite-section.is-visible h2,.invite-section.is-visible .section-kicker,.story-section.is-visible .story-art,.event-section.is-visible .event-date,.rsvp-section.is-visible form{animation:none!important}}
