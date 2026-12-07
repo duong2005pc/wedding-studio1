@@ -185,3 +185,60 @@
 .section-reveal{animation:inviteReveal .65s ease both}
 @keyframes inviteReveal{from{opacity:.45;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.section-reveal{animation:none}}
+
+
+/* ===== WEDDING STUDIO MOTION UPGRADE ===== */
+/* Scroll reveal: sections animate only when they enter the viewport. */
+.invite-section.reveal-ready{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);
+}
+.invite-section.reveal-ready.is-visible{opacity:1;transform:translateY(0)}
+.invite-cover.reveal-ready{transform:scale(.985) translateY(12px)}
+.invite-cover.reveal-ready.is-visible{transform:scale(1) translateY(0)}
+.cover-photo{animation:photoArrive 1.1s .25s both cubic-bezier(.2,.75,.25,1)}
+.cover-script{animation:softTextArrive 1s .38s both}
+.invite-cover h2{animation:softTextArrive 1s .52s both}
+.cover-ornament{animation:ornamentFloat 4s ease-in-out infinite}
+.open-envelope{transition:transform .3s ease,letter-spacing .3s ease,background .3s ease}
+.open-envelope:hover{transform:translateY(-4px);letter-spacing:.18em}
+.gallery-placeholder{transition:transform .45s ease,box-shadow .45s ease}
+.gallery-placeholder:hover{transform:translateY(-7px) scale(1.025);box-shadow:0 16px 35px rgba(50,30,35,.13)}
+/* Golden Promise: a slow, elegant metallic glint. */
+.theme-golden .cover-ornament{animation:goldenGlow 3s ease-in-out infinite,ornamentFloat 5s ease-in-out infinite}
+.theme-golden .invite-cover:after{animation:goldenFrame 7s ease-in-out infinite}
+/* Blush Romance: gentle floating floral motif. */
+.theme-blush .cover-ornament{animation:petalFloat 5s ease-in-out infinite}
+.theme-blush .invite-cover{background-size:cover,110% 110%!important;animation:blushBreath 12s ease-in-out infinite alternate}
+/* Garden Love: soft leaf-like sway. */
+.theme-garden .cover-ornament{transform-origin:50% 85%;animation:leafSway 4.5s ease-in-out infinite}
+.theme-garden .story-frame{animation:leafSway 6s ease-in-out infinite}
+/* Korean Day: restrained fade and gentle drift. */
+.theme-korean .cover-ornament{animation:koreanFade 4s ease-in-out infinite}
+/* Cinema Night: slow spotlight pulse. */
+.theme-cinema .cover-ornament{animation:cinemaPulse 3.5s ease-in-out infinite}
+.theme-cinema .invite-cover{background-size:cover,105% 105%!important;animation:cinemaDrift 18s ease-in-out infinite alternate}
+/* Royal Classic: delicate floating crest. */
+.theme-royal .cover-ornament{animation:royalFloat 4s ease-in-out infinite}
+/* Landing-page artwork movement. */
+.welcome-art .paper-card{animation:paperFloat 6s ease-in-out infinite}
+.welcome-art .art-flower{animation:ornamentFloat 4.5s ease-in-out infinite}
+.welcome-art .flower-b{animation-delay:1s}.welcome-art .flower-c{animation-delay:2s}
+@keyframes photoArrive{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes softTextArrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ornamentFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes goldenGlow{0%,100%{text-shadow:0 0 8px rgba(231,201,137,.35)}50%{text-shadow:0 0 28px rgba(255,225,160,.95)}}
+@keyframes goldenFrame{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes petalFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(7deg)}}
+@keyframes blushBreath{from{background-position:center center}to{background-position:52% 48%}}
+@keyframes leafSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-4px)}}
+@keyframes koreanFade{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes cinemaPulse{0%,100%{transform:scale(1);text-shadow:0 0 8px rgba(239,196,155,.2)}50%{transform:scale(1.08);text-shadow:0 0 28px rgba(239,196,155,.8)}}
+@keyframes cinemaDrift{from{background-position:48% 50%}to{background-position:53% 46%}}
+@keyframes royalFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.06)}}
+@keyframes paperFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(-1deg)}}
+@media(prefers-reduced-motion:reduce){
+  .invite-section.reveal-ready,.invite-section.reveal-ready.is-visible{opacity:1;transform:none;transition:none}
+  .cover-photo,.cover-script,.invite-cover h2,.cover-ornament,.welcome-art .paper-card,.welcome-art .art-flower{animation:none!important}
+}
