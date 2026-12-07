@@ -181,3 +181,7 @@
   .theme-royal .invite-cover:before{inset:18px}
   .theme-royal .invite-cover:after{inset:27px}
 }
+
+.section-reveal{animation:inviteReveal .65s ease both}
+@keyframes inviteReveal{from{opacity:.45;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.section-reveal{animation:none}}
