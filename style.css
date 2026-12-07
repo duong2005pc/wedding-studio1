@@ -371,3 +371,46 @@
 @keyframes butterflyFlight{0%,100%{transform:translate3d(0,-5vh,0) rotate(-12deg) scale(.88)}25%{transform:translate3d(var(--sway),24vh,0) rotate(16deg) scale(1.08)}50%{transform:translate3d(calc(var(--sway) * -.5),52vh,0) rotate(-8deg) scale(.94)}75%{transform:translate3d(var(--sway),80vh,0) rotate(12deg) scale(1.05)}}
 @keyframes sparkleFloat{0%,100%{transform:translateY(-5vh) scale(.65);opacity:0}35%{opacity:.9;transform:translateY(35vh) scale(1.1)}70%{opacity:.5;transform:translateY(75vh) scale(.75)}}
 @media(prefers-reduced-motion:reduce){.ambient-effects{display:none}}
+
+
+/* Distinct, gentle decorative motion for each invitation theme */
+.ambient-effects{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none;contain:strict}
+.ambient-glow{position:absolute;display:block;width:230px;height:230px;border-radius:50%;filter:blur(65px);opacity:.12;animation:glowDrift 13s ease-in-out infinite alternate}
+.ambient-glow-one{left:-100px;top:18%;background:var(--accent,#c9a66d)}
+.ambient-glow-two{right:-110px;top:58%;background:var(--accent,#c9a66d);animation-delay:-6s}
+.ambient-piece{position:absolute;top:-12vh;display:block;font-size:var(--size);opacity:.68;will-change:transform;animation:ambientDrift var(--fall-time) linear infinite;filter:drop-shadow(0 2px 4px rgba(80,50,50,.12))}
+.ambient-sparkle{animation-name:sparkleFloat;animation-duration:calc(var(--fall-time)*.72);color:var(--accent,#c9a66d);text-shadow:0 0 11px currentColor}
+.ambient-butterfly{font-size:calc(var(--size) + 7px);animation-name:butterflyFlight;animation-timing-function:ease-in-out}
+.decor-golden .gold-dust{color:#e8c77f;text-shadow:0 0 9px #e8c77f99}
+.decor-blush .rose-petal{color:#d98c9e;text-shadow:0 2px 8px #d98c9e66}
+.decor-garden .garden-life{color:#789b72;text-shadow:0 2px 7px #789b7266}
+.decor-garden .ambient-butterfly{filter:drop-shadow(0 3px 5px #6d8d6b66)}
+.decor-korean .white-petal{color:#fffaf0;text-shadow:0 1px 5px #b7a99a}
+.decor-cinema .cinema-glint{color:#f3c98f;text-shadow:0 0 12px #f3c98f;animation-name:cinemaTwinkle}
+.decor-royal .royal-leaf{color:#c6a15e;text-shadow:0 1px 8px #d8bb7c99}
+@keyframes glowDrift{from{transform:translate3d(0,-18px,0) scale(.85);opacity:.07}to{transform:translate3d(55px,25px,0) scale(1.2);opacity:.17}}
+@keyframes ambientDrift{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:.72}50%{transform:translate3d(var(--sway),55vh,0) rotate(220deg)}90%{opacity:.6}100%{transform:translate3d(calc(var(--sway)*-.5),112vh,0) rotate(480deg);opacity:0}}
+@keyframes butterflyFlight{0%,100%{transform:translate3d(0,-5vh,0) rotate(-12deg) scale(.88)}25%{transform:translate3d(var(--sway),24vh,0) rotate(16deg) scale(1.08)}50%{transform:translate3d(calc(var(--sway)*-.5),52vh,0) rotate(-8deg) scale(.94)}75%{transform:translate3d(var(--sway),80vh,0) rotate(12deg) scale(1.05)}}
+@keyframes sparkleFloat{0%,100%{transform:translateY(-5vh) scale(.65);opacity:0}35%{opacity:.9;transform:translateY(35vh) scale(1.1)}70%{opacity:.5;transform:translateY(75vh) scale(.75)}}
+@keyframes cinemaTwinkle{0%,100%{opacity:.12;transform:translateY(-4vh) scale(.6) rotate(0)}45%{opacity:1;transform:translateY(42vh) scale(1.25) rotate(90deg)}80%{opacity:.4;transform:translateY(78vh) scale(.8) rotate(180deg)}}
+
+/* Extra staggered reveals inside sections, beyond the section entrance */
+.invite-section.is-visible .section-kicker{animation:detailFade .8s .1s both}
+.invite-section.is-visible h2{animation:detailFade .9s .16s both}
+.invite-section.is-visible .note-message,
+.invite-section.is-visible .gallery-hint,
+.invite-section.is-visible .event-details,
+.invite-section.is-visible .countdown{animation:detailFade .9s .28s both}
+.gallery-section.is-visible .gallery-placeholder{animation:galleryPop .75s both}
+.gallery-section.is-visible .gallery-placeholder:nth-child(2){animation-delay:.08s}
+.gallery-section.is-visible .gallery-placeholder:nth-child(3){animation-delay:.16s}
+.gallery-section.is-visible .gallery-placeholder:nth-child(4){animation-delay:.24s}
+.gallery-section.is-visible .gallery-placeholder:nth-child(5){animation-delay:.32s}
+.gallery-section.is-visible .gallery-placeholder:nth-child(6){animation-delay:.4s}
+.story-section.is-visible .story-art{animation:storyCardIn 1s .22s both}
+.countdown{transition:transform .4s,text-shadow .4s}
+.event-section.is-visible .countdown{animation:countdownGlow 3.5s 1s ease-in-out infinite}
+@keyframes galleryPop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes countdownGlow{0%,100%{transform:scale(1);text-shadow:0 0 0 transparent}50%{transform:scale(1.025);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}}
+@media(max-width:600px){.ambient-glow{width:160px;height:160px;filter:blur(48px)}.ambient-piece{opacity:.52}}
+@media(prefers-reduced-motion:reduce){.ambient-effects{display:none}.invite-section.is-visible .section-kicker,.invite-section.is-visible h2,.invite-section.is-visible .note-message,.invite-section.is-visible .gallery-hint,.invite-section.is-visible .event-details,.invite-section.is-visible .countdown,.gallery-section.is-visible .gallery-placeholder{animation:none!important}}
