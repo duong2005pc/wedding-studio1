@@ -129,3 +129,39 @@ $("musicToggle").addEventListener("click",async()=>{
 });
 renderTemplates();loadShared();updateInvite();
 setInterval(updateCountdown,60000);
+
+/* Gallery supports up to six customer photos. */
+(function enhanceWeddingGallery() {
+  const photoInput = document.getElementById("photos");
+  const gallery = document.getElementById("galleryGrid");
+  if (!photoInput || !gallery) return;
+
+  photoInput.addEventListener("change", function () {
+    const files = Array.from(photoInput.files || [])
+      .filter(function (file) { return file.type.indexOf("image/") === 0; })
+      .slice(0, 6);
+
+    gallery.replaceChildren();
+    for (let index = 0; index < 6; index++) {
+      const cell = document.createElement("div");
+      cell.className = "gallery-placeholder";
+      if (files[index]) {
+        const image = document.createElement("img");
+        image.src = URL.createObjectURL(files[index]);
+        image.alt = "Ảnh kỷ niệm " + (index + 1);
+        cell.appendChild(image);
+      } else {
+        const plus = document.createElement("span");
+        plus.textContent = "＋";
+        const caption = document.createElement("small");
+        caption.textContent = "Ảnh kỷ niệm 0" + (index + 1);
+        cell.append(plus, caption);
+      }
+      gallery.appendChild(cell);
+    }
+
+    if (photoInput.files.length > 6) {
+      notify("Tối đa 6 ảnh nhé cậu.");
+    }
+  });
+})();
