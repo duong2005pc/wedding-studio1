@@ -72,3 +72,53 @@
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+
+/* ===== Wedding Studio: six uploaded artwork backgrounds ===== */
+.template-thumb{
+  background-size:cover!important;
+  background-position:center!important;
+  isolation:isolate;
+}
+.template-thumb::after{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(180deg,rgba(20,15,17,.10),rgba(20,15,17,.42));
+  pointer-events:none;
+}
+.template-thumb:before{z-index:1;inset:12px;border-color:currentColor}
+.template-thumb .thumb-content{z-index:2;text-shadow:0 2px 14px rgba(0,0,0,.32)}
+.theme-golden .template-thumb{background-image:url("bg-golden.jpg")!important;color:#fff0c9}
+.theme-blush .template-thumb{background-image:url("bg-blush.jpg")!important;color:#fff7f8}
+.theme-garden .template-thumb{background-image:url("bg-garden.jpg")!important;color:#fffdf0}
+.theme-korean .template-thumb{background-image:url("bg-korean.jpg")!important;color:#fffdf6}
+.theme-cinema .template-thumb{background-image:url("bg-cinema.jpg")!important;color:#fff0df}
+.theme-royal .template-thumb{background-image:url("bg-royal.jpg")!important;color:#fff5df}
+
+.invite-cover{
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+.invite-cover:before{
+  background:linear-gradient(180deg,rgba(18,13,15,.24),rgba(18,13,15,.58));
+  opacity:1!important;
+  border-color:var(--accent);
+}
+.invite-cover:after{border-color:var(--accent)}
+.theme-golden .invite-cover{background-image:linear-gradient(rgba(18,13,15,.25),rgba(18,13,15,.64)),url("bg-golden.jpg")!important}
+.theme-blush .invite-cover{background-image:linear-gradient(rgba(83,37,53,.12),rgba(83,37,53,.30)),url("bg-blush.jpg")!important}
+.theme-garden .invite-cover{background-image:linear-gradient(rgba(26,51,35,.10),rgba(26,51,35,.34)),url("bg-garden.jpg")!important}
+.theme-korean .invite-cover{background-image:linear-gradient(rgba(65,52,39,.08),rgba(65,52,39,.22)),url("bg-korean.jpg")!important}
+.theme-cinema .invite-cover{background-image:linear-gradient(rgba(29,8,15,.25),rgba(29,8,15,.65)),url("bg-cinema.jpg")!important}
+.theme-royal .invite-cover{background-image:linear-gradient(rgba(72,49,23,.10),rgba(72,49,23,.34)),url("bg-royal.jpg")!important}
+.theme-golden .invite-cover,.theme-cinema .invite-cover{color:#fff0d4}
+.theme-golden .cover-photo,.theme-cinema .cover-photo{background:rgba(20,13,14,.30)}
+.theme-blush .invite-cover,.theme-garden .invite-cover,.theme-korean .invite-cover,.theme-royal .invite-cover{color:var(--ink)}
+.theme-blush .cover-photo,.theme-garden .cover-photo,.theme-korean .cover-photo,.theme-royal .cover-photo{background:rgba(255,250,245,.36)}
+.cover-photo img,.gallery-placeholder img{display:block}
+.template-card:focus-visible,.button:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid #b47e89;outline-offset:3px
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
