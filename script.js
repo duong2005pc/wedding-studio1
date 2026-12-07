@@ -82,11 +82,41 @@ function addFloatingDecor(){
   }
   cover.appendChild(layer);
 }
-\nfunction chooseTemplate(id){
+\nfunction addAmbientEffects(){
+  const host = $("inviteSite");
+  if(!host) return;
+  const old = host.querySelector(".ambient-effects");
+  if(old) old.remove();
+  const layer = document.createElement("div");
+  layer.className = "ambient-effects";
+  layer.setAttribute("aria-hidden","true");
+  const sets = {
+    golden:["✧","✦","⋆","❋"], blush:["🌸","❀","♡","🌷"],
+    garden:["🍃","🌼","🦋","❀"], korean:["✿","🦋","·","✧"],
+    cinema:["✦","❀","⋆","✧"], royal:["❦","✧","🦋","✿"]
+  };
+  const symbols = sets[activeTemplate] || sets.golden;
+  const count = window.matchMedia("(max-width: 600px)").matches ? 13 : 22;
+  for(let i=0;i<count;i++){
+    const piece=document.createElement("span");
+    const butterfly=(activeTemplate==="garden"||activeTemplate==="blush"||activeTemplate==="royal")&&i%7===0;
+    piece.className="ambient-piece "+(butterfly?"ambient-butterfly":(i%3===0?"ambient-sparkle":"ambient-petal"));
+    piece.textContent=symbols[i%symbols.length];
+    piece.style.left=(3+Math.random()*94)+"%";
+    piece.style.setProperty("--fall-time",(12+Math.random()*18)+"s");
+    piece.style.setProperty("--sway",(-65+Math.random()*130)+"px");
+    piece.style.setProperty("--size",(11+Math.random()*13)+"px");
+    piece.style.animationDelay=(-Math.random()*24)+"s";
+    layer.appendChild(piece);
+  }
+  host.appendChild(layer);
+}
+function chooseTemplate(id){
   const chosen = templates.find(function(item){ return item.id === id; });
   if(!chosen) return;
   activeTemplate = id;
   $("inviteSite").className = "invite-site theme-" + id;
+  addAmbientEffects();
   $("inviteSite").querySelector(".cover-script").textContent = chosen.script;
   $("builder").hidden = false;
   $("builder").scrollIntoView({behavior:"smooth"});
@@ -308,6 +338,7 @@ if(!loadShared()){
     }
   }catch(error){}
 }
+addAmbientEffects();
 updateInvite();
 updateCountdown();
 setInterval(updateCountdown,60000);
